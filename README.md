@@ -141,6 +141,9 @@ in a few minutes and dropped straight onto a box.
 | kernel-hw-error-report/kernel_hw_error_report.rb | Linux | Classifies hardware-related kernel log errors (MCE/EDAC memory, disk I/O, ATA, filesystem, PCIe AER, NVMe) from dmesg or journalctl, with per-class counts, advice and 0/1/2 exit codes. |
 | win-service-recovery-audit/win_service_recovery_audit.rb | Windows | Audits Windows service failure/recovery actions via sc.exe qfailure: missing actions, crash-loop delays, first-action reboots and non-resetting counters; fixture mode runs on Linux. |
 | env-drift-check/env_drift_check.rb | Linux / macOS / Windows | Diffs .env files against a template: missing, extra, empty, placeholder and duplicate keys, without printing values; exit codes gate deploys. |
+| [`systemd-override-audit/systemd_override_audit.rb`](systemd-override-audit/) | Linux | Finds masked units, vendor units shadowed by full copies in /etc, and systemd drop-ins; grades risky directives (ExecStart= reset, User=root, NoNewPrivileges=no, Restart=no, secrets in Environment=) with info/warn/crit exit codes. |
+| [`listen-queue-monitor/listen_queue_monitor.rb`](listen-queue-monitor/) | Linux | Samples TcpExt ListenOverflows/ListenDrops and per-socket accept-queue fill from `ss -ltn`; alerts on overflow rate, saturated listeners and backlogs capped by somaxconn. |
+| [`win-deviceguard-audit/deviceguard_audit.rb`](win-deviceguard-audit/) | Windows | Reads Win32_DeviceGuard via WIN32OLE to prove VBS, Credential Guard and Memory Integrity (HVCI) are running, not just configured, with firmware/reboot hints; fixture mode runs on Linux. |
 
 Each subdirectory has its own README with prerequisites, usage, a walkthrough of how the
 script works, example output, troubleshooting notes, and ideas for extending it.
