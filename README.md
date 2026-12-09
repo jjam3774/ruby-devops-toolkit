@@ -144,6 +144,9 @@ in a few minutes and dropped straight onto a box.
 | [`systemd-override-audit/systemd_override_audit.rb`](systemd-override-audit/) | Linux | Finds masked units, vendor units shadowed by full copies in /etc, and systemd drop-ins; grades risky directives (ExecStart= reset, User=root, NoNewPrivileges=no, Restart=no, secrets in Environment=) with info/warn/crit exit codes. |
 | [`listen-queue-monitor/listen_queue_monitor.rb`](listen-queue-monitor/) | Linux | Samples TcpExt ListenOverflows/ListenDrops and per-socket accept-queue fill from `ss -ltn`; alerts on overflow rate, saturated listeners and backlogs capped by somaxconn. |
 | [`win-deviceguard-audit/deviceguard_audit.rb`](win-deviceguard-audit/) | Windows | Reads Win32_DeviceGuard via WIN32OLE to prove VBS, Credential Guard and Memory Integrity (HVCI) are running, not just configured, with firmware/reboot hints; fixture mode runs on Linux. |
+| [`postfix-queue-monitor/postfix_queue_monitor.rb`](postfix-queue-monitor/) | Linux | Postfix mail-queue health check from `postqueue -j`: per-queue counts/ages, deferral reasons grouped by cause, top stuck domains, Nagios exit codes. |
+| [`redis-health-check/redis_health_check.rb`](redis-health-check/) | Linux / macOS / Windows | Zero-gem Redis health check speaking RESP over a raw TCPSocket: memory vs maxmemory, eviction deltas, fragmentation, persistence, replication and client limits. |
+| [`bits-job-audit/bits_job_audit.rb`](bits-job-audit/) | Windows | Hunts abused BITS jobs (MITRE T1197) in `bitsadmin /verbose` output: notification command lines, executables dropped in user-writable paths, uploads to untrusted hosts; fixture-driven `--self-test`. |
 
 Each subdirectory has its own README with prerequisites, usage, a walkthrough of how the
 script works, example output, troubleshooting notes, and ideas for extending it.
