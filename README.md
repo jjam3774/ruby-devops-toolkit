@@ -147,6 +147,9 @@ in a few minutes and dropped straight onto a box.
 | [`postfix-queue-monitor/postfix_queue_monitor.rb`](postfix-queue-monitor/) | Linux | Postfix mail-queue health check from `postqueue -j`: per-queue counts/ages, deferral reasons grouped by cause, top stuck domains, Nagios exit codes. |
 | [`redis-health-check/redis_health_check.rb`](redis-health-check/) | Linux / macOS / Windows | Zero-gem Redis health check speaking RESP over a raw TCPSocket: memory vs maxmemory, eviction deltas, fragmentation, persistence, replication and client limits. |
 | [`bits-job-audit/bits_job_audit.rb`](bits-job-audit/) | Windows | Hunts abused BITS jobs (MITRE T1197) in `bitsadmin /verbose` output: notification command lines, executables dropped in user-writable paths, uploads to untrusted hosts; fixture-driven `--self-test`. |
+| [`log-pii-scrubber/log_pii_scrubber.rb`](log-pii-scrubber/) | Linux / macOS / Windows | Redacts or HMAC-pseudonymizes PII and secrets in logs before sharing: emails, IPv4/IPv6, Luhn-validated cards, JWTs, AWS keys, Bearer tokens, `password=` values; streaming, JSON report. |
+| [`arp-neighbor-watch/arp_neighbor_watch.rb`](arp-neighbor-watch/) | Linux | Watches `ip -j neigh` for gateway MAC changes against a persisted baseline (ARP spoofing / failover), one MAC claiming many IPs, FAILED/INCOMPLETE pile-ups and table pressure vs `gc_thresh3`; Nagios exit codes. |
+| [`win-winrm-audit/win_winrm_audit.rb`](win-winrm-audit/) | Windows | Audits WinRM / PowerShell Remoting via one WSMan: PowerShell snapshot: listeners, HTTPS cert expiry, Basic auth, AllowUnencrypted, CredSSP, TrustedHosts wildcards; snapshot replay + Minitest stub harness. |
 
 Each subdirectory has its own README with prerequisites, usage, a walkthrough of how the
 script works, example output, troubleshooting notes, and ideas for extending it.
