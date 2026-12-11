@@ -107,7 +107,7 @@ $ ruby test_cpu_governor_audit.rb
 - **The governor flips back after you fix it.** Something is managing it: `tuned` (`tuned-adm active`), `power-profiles-daemon`, `cpupower.service`, or a kernel boot parameter. Fix it at the source, not in sysfs.
 - **Throttle counters missing.** They're Intel-specific. AMD hosts show `-`, and you'll need `k10temp`/hwmon readings instead (the hwmon temperature tutorial on tha-shed.com covers those).
 - **The first run never shows throttling.** It only records a baseline. Two runs are needed for a delta, which is why it's meant to run from cron.
-- **Honest limitation:** the WARN/CRIT paths were proven against fixture trees, not against a real overheating host. The file names and formats match the kernel's cpufreq and thermal_throttle documentation linked below.
+- **Honest limitation:** the WARN/CRIT paths were proven against fixture trees, not against a real overheating host. The cpufreq file names and formats match the kernel documentation linked below; the `thermal_throttle` counters come from the x86 `therm_throt` driver and only exist on Intel hardware.
 
 ## Extending
 
@@ -120,7 +120,7 @@ $ ruby test_cpu_governor_audit.rb
 
 - [Linux kernel docs: CPU performance scaling (cpufreq)](https://docs.kernel.org/admin-guide/pm/cpufreq.html)
 - [Linux kernel docs: intel_pstate](https://docs.kernel.org/admin-guide/pm/intel_pstate.html)
-- [Linux kernel ABI: thermal_throttle counters](https://docs.kernel.org/admin-guide/abi-testing.html)
+- [Ruby Dir.glob (used to enumerate cpuN directories)](https://docs.ruby-lang.org/en/3.3/Dir.html#method-c-glob)
 
 ## License
 
