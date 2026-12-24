@@ -4,7 +4,7 @@
 
 `softnet_drop_monitor.rb` | Platform: Linux | Ruby 2.7+ | stdlib only
 
-The NIC counters are clean, the firewall is innocent, and tcpdump shows nothing wrong, yet clients keep retransmitting. Some packets are dying inside the kernel's receive path, in a queue most dashboards never graph. Here is a 170-line Ruby script that watches that queue.
+The NIC counters are clean, the firewall is innocent, and tcpdump shows nothing wrong, yet clients keep retransmitting. Some packets are dying inside the kernel's receive path, in a queue most dashboards never graph. Here is a short, dependency-free Ruby script that watches that queue.
 
 ![Diagram of the Linux receive path from NIC to softirq to per-CPU backlog to the TCP stack, with time_squeeze and dropped counters feeding /proc/net/softnet_stat](img/softnet-drop-flow.png)
 
