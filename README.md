@@ -174,6 +174,9 @@ in a few minutes and dropped straight onto a box.
 | [`softnet-drop-monitor/softnet_drop_monitor.rb`](softnet-drop-monitor/) | Linux | Diffs two samples of `/proc/net/softnet_stat` per CPU to catch kernel receive-path packet drops (backlog overflow), softirq `time_squeeze` and RSS/RPS imbalance; interval or cron `--state` mode, sysctl advice, JSON, 0/1/2 exit codes. |
 | [`buddyinfo-frag-report/buddyinfo_frag_report.rb`](buddyinfo-frag-report/) | Linux | Reads `/proc/buddyinfo` and grades each memory zone by unusable-free-space index for a chosen allocation order (default 2 MiB), cross-checked with `compact_fail` and `thp_fault_fallback` from `/proc/vmstat`; JSON, 0/1/2 exit codes. |
 | [`win-crashdump-audit/win_crashdump_audit.rb`](win-crashdump-audit/) | Windows (logic tests run on any OS) | Audits crash dump readiness from `reg query` of `CrashControl` and `PagingFiles` (dump type vs policy, missing page file, AutoReboot/LogEvent/Overwrite) and inventories `MEMORY.DMP` and minidumps for recent crashes and disk use; JSON, 0/1/2 exit codes. |
+| [`bond-failover-monitor/bond_failover_monitor.rb`](bond-failover-monitor/) | Linux | Bond health from `/proc/net/bonding`: down slaves, failovers and new link failures since the last run, speed mismatches, LACP aggregator splits |
+| [`disk-io-latency-monitor/disk_io_latency_monitor.rb`](disk-io-latency-monitor/) | Linux | Per-disk read/write latency (await), queue depth, util% and throughput from two samples of `/proc/diskstats`, with thresholds and exit codes |
+| [`win-activation-audit/win_activation_audit.rb`](win-activation-audit/) | Windows (logic tests run on any OS) | Windows and Office activation state via WMI: licence status, channel, days remaining, KMS host, and KMS clients that have stopped renewing |
 
 Each subdirectory has its own README with prerequisites, usage, a walkthrough of how the
 script works, example output, troubleshooting notes, and ideas for extending it.
