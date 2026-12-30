@@ -116,6 +116,9 @@ in a few minutes and dropped straight onto a box.
 | [`mount-option-audit/mount_option_audit.rb`](mount-option-audit/) | Linux | Audits live nosuid/nodev/noexec mount options of /tmp, /var/tmp, /dev/shm, /home and /boot from /proc/self/mountinfo |
 | [`kernel-taint-check/kernel_taint_check.rb`](kernel-taint-check/) | Linux | Decodes /proc/sys/kernel/tainted into flags, classifies severity and lists tainting modules |
 | [`win-lsa-protection-audit/win_lsa_protection_audit.rb`](win-lsa-protection-audit/) | Windows | Audits RunAsPPL, WDigest, LmCompatibilityLevel and anonymous-access registry settings |
+| [`cpu-vuln-mitigation-audit/cpu_vuln_audit.rb`](cpu-vuln-mitigation-audit/) | Linux | Reports every CPU flaw the kernel knows about (Spectre, Meltdown, Retbleed, ...), whether it is mitigated, and any boot switch that turned a mitigation off. |
+| [`udp-drop-monitor/udp_drop_monitor.rb`](udp-drop-monitor/) | Linux | Measures UDP receive-buffer drops per second from `/proc/net/snmp` and names the socket and process that lost the datagrams. |
+| [`win-proxy-audit/win_proxy_audit.rb`](win-proxy-audit/) | Windows | Compares the WinINET, WinHTTP and environment-variable proxy settings and flags stale, conflicting, insecure or unapproved proxies. |
 
 | [`tls-cipher-audit/tls_cipher_audit.rb`](tls-cipher-audit/) | Linux | Pure Ruby OpenSSL fleet auditor for weak TLS protocols and cipher suites -- pins per-version handshakes to build a protocol support matrix, negotiates a worst-case cipher, and reports Nagios-style pass/warn/critical severity. |
 | [`usb-device-audit/usb_device_audit.rb`](usb-device-audit/) | Windows | Audits every USB mass-storage device a host has ever seen (live WMI + USBSTOR registry history) against a YAML allow-list, flagging unauthorized devices as CRIT (connected) or WARN (historical); stub-tested off Windows. |
